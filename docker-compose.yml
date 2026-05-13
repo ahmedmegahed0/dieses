@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  jupyter:
+    build: .
+    container_name: liver-disease-jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
+      - jupyter_data:/root/.jupyter
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    networks:
+      - ml-network
+
+volumes:
+  jupyter_data:
+
+networks:
+  ml-network:
+    driver: bridge
